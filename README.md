@@ -6,17 +6,37 @@ updates the course. The repository pushes with **the course's key**, a secret
 that belongs to the course and pushes that course only.
 
 > The `challenges/` folders hold answer keys (`y_test.csv`) and hidden tests.
-> Keep this repository **private**.
+> Keep your course's repository **private**.
 
 ## Set up (once)
 
-| # | Where | Step |
-|---|---|---|
-| 1 | ML-Arena: Studio → **New → Course** | Name it. *Where will you edit it?* **On GitHub**. Create |
-| 2 | The wizard's step *Repository* | **Create the repository**: GitHub opens "new repository" from this template, private. Create it, then type its `owner/name` back in the wizard |
-| 3 | The wizard's step *Key* | **Create the key** and copy it (it is shown once). **Add it to the repository** opens the repository's *Settings → Secrets and variables → Actions → New repository secret*: name `MLARENA_COURSE_KEY`, value the key |
-| 4 | GitHub: **Actions → Push to ML-Arena → Run workflow** | Untick `dry_run` to apply, or push any commit to `main` |
-| 5 | The wizard's step *First push* | It shows the run: "Updated from owner/name @ abc1234: 1 module, 1 lesson, 1 draft challenge". Open the course |
+A course starts on ML-Arena and moves to GitHub from its settings. This
+repository shows the folder you will keep (*Layout* below) and ships the
+workflow that pushes it; the course's export carries the same file.
+
+1. **ML-Arena: Studio → New → Blank → Course.** A name is enough; or open a
+   course you already have.
+2. **The course's Settings → GitHub → Edit this course on GitHub…** (GitHub is
+   under *Advanced*). The wizard:
+   1. **Downloads the course as a repository** (`.zip`, or `mlarena course export
+      <slug>` with a personal key): `course.yaml`, the lessons and their files, one
+      folder per challenge, this workflow and a `README.md`.
+   2. **Creates an empty private repository**, where you put the folder (three git
+      commands, or GitHub's upload page: the `.github` folder is hidden on a Mac and
+      on Windows, so the wizard also links *Add file → Create new file* with the
+      workflow's path and content). An empty course can start from this template
+      instead: **Use this template** (private) in place of the empty repository;
+      its first push creates the sample module, lesson and challenge.
+   3. **Connects it and creates the key**, shown once. **Add it to the
+      repository** opens the repository's *Settings → Secrets and variables →
+      Actions → New repository secret*: name `MLARENA_COURSE_KEY`, value the key.
+      A course with content is now *connecting*: the console stays fully
+      editable, and every run is a plan. An empty course is edited on GitHub at
+      once: its first push applies.
+   4. **Shows the first plan** of a course with content (on GitHub: **Actions → Push to ML-Arena → Run
+      workflow**, or push any commit to `main`). Pushed back unchanged, it reads
+      *unchanged* everywhere; otherwise it lists what the repository would
+      replace. **Switch to GitHub editing**: from then on each commit applies.
 
 Open a run in the **Actions** tab: its summary is the plan, with each module,
 lesson and challenge *created*, *updated* (with the fields that changed) or
@@ -28,28 +48,9 @@ included, is listed in the course's **Settings › GitHub**.
 **Check before you publish.** *Run workflow* keeps `dry_run` ticked by default:
 the run shows the plan and changes nothing.
 
-Then, in the Studio, start the challenge (its **Overview** lists what still
+Then, in the Studio, start each challenge (its **Overview** lists what still
 blocks **Start**) and share the course: visibility, dates, the join link,
 assistants and the roster stay in the console.
-
-## Already have a course on ML-Arena?
-
-Start from your course rather than from this template: in the Studio, open the
-course → **Settings › GitHub → Edit this course on GitHub…**. The wizard:
-
-1. **Downloads the course as a repository** (`.zip`, or `mlarena course export
-   <slug>` with a personal key): `course.yaml`, the lessons and their files, one
-   folder per challenge, this workflow and a `README.md`.
-2. **Creates an empty private repository**, where you put the folder (three git
-   commands, or GitHub's upload page: the `.github` folder is hidden on a Mac and
-   on Windows, so the wizard also links *Add file → Create new file* with the
-   workflow's path and content).
-3. **Connects it and creates the key** (`MLARENA_COURSE_KEY`, as in step 3
-   above). The course is now *connecting*: the console stays fully editable, and
-   every run is a plan.
-4. **Shows the first plan.** Pushed back unchanged, it reads *unchanged*
-   everywhere; otherwise it lists what the repository would replace. **Switch to
-   GitHub editing**: from then on each commit applies.
 
 ## Editing on GitHub
 
