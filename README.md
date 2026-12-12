@@ -26,13 +26,15 @@ workflow that pushes it; the course's export carries the same file.
       on Windows, so the wizard also links *Add file → Create new file* with the
       workflow's path and content). An empty course can start from this template
       instead: **Use this template** (private) in place of the empty repository;
-      its first push creates the sample module, lesson and challenge.
+      the first run that applies, once the key is added, creates the sample
+      module, lesson and challenge.
    3. **Connects it and creates the key**, shown once. **Add it to the
       repository** opens the repository's *Settings → Secrets and variables →
       Actions → New repository secret*: name `MLARENA_COURSE_KEY`, value the key.
       A course with content is now *connecting*: the console stays fully
       editable, and every run is a plan. An empty course is edited on GitHub at
-      once: its first push applies.
+      once: **Actions → Push to ML-Arena → Run workflow** with `dry_run`
+      unticked, or any commit to `main`, applies.
    4. **Shows the first plan** of a course with content (on GitHub: **Actions → Push to ML-Arena → Run
       workflow**, or push any commit to `main`). Pushed back unchanged, it reads
       *unchanged* everywhere; otherwise it lists what the repository would
